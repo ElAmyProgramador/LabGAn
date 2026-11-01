@@ -8,7 +8,7 @@ import Geometria.Segmento
 import Geometria.Poligono
 
 -- Aquí hay algunas cosas para hacer tests
--- Se reocmienda escribir cada argumento del punto como un número con decimales para poder trabajr con las divisiones de Haskell
+-- Se reocmienda escribir cada argumento del punto como un número con decimales para poder trabajar con las divisiones de Haskell
 
 a = Punto2D 2.0 3.0
 b = Punto2D (-2.0) 3.0

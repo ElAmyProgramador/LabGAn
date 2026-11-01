@@ -1,9 +1,9 @@
 # 📦 LabGAn
-LabGAn es una biblioteca experimental creada con fines educativos para poder trabajar con objetos de la geometría analítica ($\mathbb{R}^2, \mathbb{R}^3$) vistos como un plano (en particular el plano cartesian) o como espacio vectorial.
-Esta biblioteca se irá desarrollando conforme avanze mi curso de geometría analítica de la universidad, ya que es solo para retomar el ocnocimiento y generar construcciones.
+LabGAn es una biblioteca experimental creada con fines educativos para poder trabajar con objetos de la geometría analítica ($\mathbb{R}^2, \mathbb{R}^3$) vistos como un plano (en particular el plano cartesiano) o como un espacio vectorial.
+Esta biblioteca se irá desarrollando conforme avanze mi curso de geometría analítica de la universidad, ya que es solo para retomar el conocimiento y generar una biblioteca que ya tenía ganas de hacer desde hace unos años.
 
 ## ✨ Características
-En la versión 0.1.0.0 de esta biblioteca solo se añaden los tipos de Punto2D, así como las siguientes funciones
+En la versión 0.2.0.0 de esta biblioteca solo se añaden los tipos de Punto2D, así como las siguientes funciones
 - Operaciones de suma y resta de puntos
 - Distancias entre puntos y distancias desde el origen
 - Tipo de dato Cuadrante que permite localizar puntos en los cuadrantes del plano $\mathbb{R}^2$
@@ -15,7 +15,7 @@ En la versión 0.1.0.0 de esta biblioteca solo se añaden los tipos de Punto2D, 
 - [Geometria.Poligono](src/Geometria/Poligono.hs) contiene la creación de objetos como triangulos, cuadrilatero y sus instancias de Show y Eq, y una función para calcular perimetros.
 
 ## Dependencias
-Esta biblioteca esta hecha unicamente con el núcleo de Haskell, por lo que no necesita de bibliotecas externas. Solo será necesario usar el *prelude* de Haskell.
+Esta biblioteca esta hecha unicamente con el núcleo de Haskell, por lo que no necesita de bibliotecas externas. Solo será necesario usar el *Prelude* de Haskell.
 
 ### GHCup
 Para evitar problemas con distribuciones con filosofía rolling release como Arch Linux u OpenSUSE Tumbleweed se usará [GHCup](https://www.haskell.org/ghcup/) y cabal para generar el archivo de configuración del proyecto.
@@ -37,8 +37,19 @@ import Geometria
 p1 = Punto2D 3 4
 p2 = Punto2D 5.0 2
 
+a = Punto2D 3.0 8.0
+b = Punto2D 2.0 (-1.0) -- el constructo de un número negativo es (-1) * a = (-a) tanto en el campo de los Reales como en Haskell
+c = Punto2D 6.0 (-1.0)
+d = Punto2D 1.0 1.0
+
 sumaPuntos2D p1 p2
 distanciaPuntos2D p1 p2
+
+triangulito = Triangulo a b c
+cuadrilatero = Cuadrilatero a b c d
+
+triangulitoPerimetro = perimetro triangulito
+cuadrilateroPerimetro = perimetros cuadrilatero
 ```
 
 ## 📜 Licencia
