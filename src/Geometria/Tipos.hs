@@ -13,6 +13,9 @@ data Punto2D a = Punto2D {
 -- cuadrante en el plano cartesiano
 data Cuadrante = I | II | III | IV
 
+-- tipo de dato Segmento, para mayor expresividad
+data Segmento a = Segmento (Punto2D a) (Punto2D a)
+
 -- Instanciación de clases
 
 -- Punto2D
@@ -35,3 +38,18 @@ instance Show Cuadrante where
     show II     = "II"
     show III    = "III"
     show IV     = "IV"
+
+-- Segmento
+-- Show
+instance Show a => Show (Segmento a) where
+    show (Segmento a b) = "Segmento " ++ show a ++ "--" ++ show b
+
+-- Eq
+instance Eq a => Eq (Segmento a) where
+    (==) :: Segmento a -> Segmento a -> Bool
+    (Segmento a b) == (Segmento c d) =
+        a == c && b == d
+    (/=) :: Segmento a -> Segmento a -> Bool
+    (Segmento a b) /= (Segmento c d) =
+        a /= c || b /= d
+
