@@ -47,4 +47,7 @@ perpendicularPunto2D :: Eq a => Punto2D a -> Punto2D a -> Bool
 perpendicularPunto2D a b = coordX a == coordX b
 
 horizontalPunto2D :: Eq a => Punto2D a -> Punto2D a -> Bool
-horizontalPunto2D a b = coordY a == coordY b
+horizontalPunto2D a b = coordX a == coordX b
+
+verticalPunto2D :: Eq a => Punto2D a -> Punto2D a -> Bool
+verticalPunto2D a b = coordY a == coordY b
