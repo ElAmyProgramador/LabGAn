@@ -48,8 +48,8 @@ instance Show a => Show (Segmento a) where
 instance Eq a => Eq (Segmento a) where
     (==) :: Segmento a -> Segmento a -> Bool
     (Segmento a b) == (Segmento c d) =
-        a == c && b == d
+        (a == c || a == d) && (b == d || b == c) -- el || es para que compare uno por uno todos los puntos, de lo contrario solo sería cierto si es el mismo segmento dirigido
     (/=) :: Segmento a -> Segmento a -> Bool
     (Segmento a b) /= (Segmento c d) =
-        a /= c || b /= d
+        a /= c || a /= d || b /= c || b /= d -- si al menos uno de los puntos del segmento es distinto uno del otro, entonces el segmento es distinto
 
