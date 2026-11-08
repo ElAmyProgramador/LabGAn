@@ -14,7 +14,10 @@ data Punto2D a = Punto2D {
 data Cuadrante = I | II | III | IV
 
 -- tipo de dato Segmento, para mayor expresividad
-data Segmento a = Segmento (Punto2D a) (Punto2D a)
+data Segmento a = Segmento {
+    extremoA :: Punto2D a,
+    extremoB :: Punto2D a
+}
 
 -- Instanciación de clases
 
