@@ -6,7 +6,7 @@ import Geometria.Punto
 
 -- la función para determinar la longitud de un segmento dado, rehusando la función distanciaPuntos2D de Geometria.Punto
 longitud :: (Floating a, Fractional a) => Segmento a -> a
-longitud (Segmento a b) = distanciaPuntos2D a b
+longitud ab = distanciaPuntos2D (extremoA ab) (extremoB ab)
 
 -- la función ahora tomará un Segmento (tipo de dato en Geometria.Tipos)
 seccionPunto :: (Fractional a, Eq a) => Segmento a -> a -> Maybe (Punto2D a)
@@ -30,15 +30,25 @@ pendiente (Segmento a b) = y / x
 -- este será un valor booleano y será una función auxiliar
 
 segmentosContinuos :: Eq a => Segmento a -> Segmento a -> Bool
-segmentosContinuos (Segmento a b) (Segmento c d) =
-    bool1 || bool2
-    where
-        bool1 = a == c || a == d
-        bool2 = b == c || b == d
+segmentosContinuos segmentoA segmentoB =
+    -- para eliminar la ambiguedad si se compara el mismo segmento, entonces pedimos que los segmentos sean distintos
+    let comp1 = extremoA segmentoA == extremoA segmentoB
+        comp2 = extremoA segmentoA == extremoB segmentoB
+        comp3 = extremoB segmentoA == extremoA segmentoB
+        comp4 = extremoB segmentoA == extremoB segmentoB
+        bool1 = comp1 || comp2
+        bool2 = comp3 || comp4
+    in (segmentoA /= segmentoB) && (bool1 || bool2)
 
 -- un segmento continuo va a ser una lista de los puntos que unen a los segmentos
-segmentoContinuo :: (Fractional a, Eq a) => Segmento a -> Segmento a -> [Punto2D a]
+segmentoContinuo :: Eq a => Segmento a -> Segmento a -> [Punto2D a]
 segmentoContinuo segA segB =
     if segA /= segB && segmentosContinuos segA segB then
         [extremoA segA, extremoB segA, extremoA segB, extremoB segB]
-        else []
+    else []
+
+-- ahora un intento de hacerlo con un tipo de dato que solo puede obtenerse mediante una condición
+-- 1ro el tipo de dato SegmentoContinuo será una lista de puntos
+-- 2do se creará un objeto SegmentoContinuo [segmento1, segmento2, ...] si al menos 2 segmentos son continuos
+-- 3ro solo se podrá construir un SegmentoContinuo si se verifica que ambos son continuos y distintos
+
