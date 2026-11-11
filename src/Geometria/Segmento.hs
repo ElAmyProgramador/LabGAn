@@ -25,21 +25,6 @@ pendiente (Segmento a b) = y / x
         y = coordY b - coordY a
         x = coordX b - coordX a
 
--- aquí empieza sobre la suma de segmentos
--- tomando un segmento (a, b) -- (c, d) y otro (e, f) -- (g, h), verificamos si son continuos si y solo sí un punto del primero está en el segundo
--- este será un valor booleano y será una función auxiliar
-
-segmentosContinuos :: Eq a => Segmento a -> Segmento a -> Bool
-segmentosContinuos segmentoA segmentoB =
-    -- para eliminar la ambiguedad si se compara el mismo segmento, entonces pedimos que los segmentos sean distintos
-    let comp1 = extremoA segmentoA == extremoA segmentoB
-        comp2 = extremoA segmentoA == extremoB segmentoB
-        comp3 = extremoB segmentoA == extremoA segmentoB
-        comp4 = extremoB segmentoA == extremoB segmentoB
-        bool1 = comp1 || comp2
-        bool2 = comp3 || comp4
-    in (segmentoA /= segmentoB) && (bool1 || bool2)
-
 -- un segmento continuo va a ser una lista de los puntos que unen a los segmentos
 segmentoContinuo :: Eq a => Segmento a -> Segmento a -> [Punto2D a]
 segmentoContinuo segA segB =
@@ -51,4 +36,4 @@ segmentoContinuo segA segB =
 -- 1ro el tipo de dato SegmentoContinuo será una lista de puntos
 -- 2do se creará un objeto SegmentoContinuo [segmento1, segmento2, ...] si al menos 2 segmentos son continuos
 -- 3ro solo se podrá construir un SegmentoContinuo si se verifica que ambos son continuos y distintos
-
+crearSegmentoContinuo :: [Segmento a] -> Maybe (SegmentoContinuo a)
