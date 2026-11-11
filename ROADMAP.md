@@ -3,6 +3,7 @@
 ## Versión 0.3.0.0 (Segmentos)
 [x] Añadir el tipo de dato Segmento como un objeto con 2 extremos.
 [x] Añadir las instancias de clase para el tipo de dato Segmento.
+### posteriores que se iban a meter en la versión
 [] Añadir la suma de Segmento, donde A + B = (x_1, y_1) -- (x_2, y_2) + (x_3, y_3) -- (x_4, y_4), sea un segmento (x_1, y_1) -- (x_4, y_4) o algo así.
 [] Redefinir el tipo de dato Poligono para que sea una lista de lados conectados (continuos) para que en un futuro se puedan pasar transformaciones, rotaciones, reflexiones, traslaciones, escalar, etcétera. Y aprovechar las funciones de orden superior como fmap (para mantener la estructura de Poligono).
 [] Usando las listas de lados, poder crear n-agonos de forma recursiva, y permitir la extensión por medio de Poligonos base.
