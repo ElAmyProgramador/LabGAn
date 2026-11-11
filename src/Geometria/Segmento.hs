@@ -25,15 +25,29 @@ pendiente (Segmento a b) = y / x
         y = coordY b - coordY a
         x = coordX b - coordX a
 
--- un segmento continuo va a ser una lista de los puntos que unen a los segmentos
-segmentoContinuo :: Eq a => Segmento a -> Segmento a -> [Punto2D a]
-segmentoContinuo segA segB =
-    if segA /= segB && segmentosContinuos segA segB then
-        [extremoA segA, extremoB segA, extremoA segB, extremoB segB]
-    else []
+-- Aquí algunas funciones para ver si 2 segmentos se intersecan en sus extremos
+segmentosContinuos :: Eq a => Segmento a -> Segmento a -> Bool
+segmentosContinuos segmento1 segmento2 =
+    let comp1 = extremoA segmento1 == extremoA segmento2
+        comp2 = extremoA segmento1 == extremoB segmento2
+        comp3 = extremoB segmento1 == extremoA segmento2
+        comp4 = extremoB segmento1 == extremoB segmento2
+        bool1 = comp1 || comp2
+        bool2 = comp3 || comp4
+    in (segmento1 /= segmento2) && (bool1 || bool2)
+    -- elimina el caso donde se compara el mismo segmento, entonces se pide que además sean distintos
+    -- bool1 || bool2 es basicamente comp1 || comp2 || comp3 || comp4, no lo escribi asi para mas legibilidad
 
--- ahora un intento de hacerlo con un tipo de dato que solo puede obtenerse mediante una condición
--- 1ro el tipo de dato SegmentoContinuo será una lista de puntos
--- 2do se creará un objeto SegmentoContinuo [segmento1, segmento2, ...] si al menos 2 segmentos son continuos
--- 3ro solo se podrá construir un SegmentoContinuo si se verifica que ambos son continuos y distintos
-crearSegmentoContinuo :: [Segmento a] -> Maybe (SegmentoContinuo a)
+puntoUnionSegmentos :: Eq a => Segmento a -> Segmento a -> Maybe (Punto2D a)
+puntoUnionSegmentos segmento1 segmento2 =
+    if segmentosContinuos segmento1 segmento2 then
+        auxiliar1 segmento1 segmento2
+    else Nothing
+    where
+        auxiliar1 :: Eq a => Segmento a -> Segmento a -> Maybe (Punto2D a)
+        auxiliar1 segmentoA segmentoB
+            | extremoA segmentoA == extremoA segmentoB  = Just $ extremoA segmentoA
+            | extremoA segmentoA == extremoB segmentoB  = Just $ extremoA segmentoA
+            | extremoB segmentoA == extremoA segmentoB  = Just $ extremoB segmentoA
+            | extremoB segmentoA == extremoB segmentoB  = Just $ extremoB segmentoA
+            | otherwise                                 = Nothing
