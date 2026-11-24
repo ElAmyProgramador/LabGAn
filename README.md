@@ -55,7 +55,11 @@ cuadrilateroPerimetro = perimetros cuadrilatero
 ## ⏳ Roadmap
 Se puede ver los siguientes objetivos de una manera más detallada en [aquí](ROADMAP.md).
 - Los siguientes pasos para la versión 0.3.0.0 es manejar el tipo de dato Poligono como una lista de lados continuos.
-- Modulo dedicado a las funciones trigonométricas.
+- Modulo dedicado a el tipo de dato Vector2D y Vector3D.
+
+## 🤖 Sobre el uso de la IA
+Esta biblioteca está constuido $100%$ por humanos. Solo se han hecho preguntas a la IA Gemini en modo Auto, sobre como estructurar el proyecto, ayuda para la generación del archivo [.cabal](LabGAn.cabal) (en configuraciones puntuales) y para pedir recomendaciones sobre como debería de avanzar el proyecto.
+Para limpiar los errores y pedir ayuda se utiliza el sitio de [haskell.org](https://www.haskell.org/), [hackage](https://hackage.haskell.org/) y [hoogle](https://hoogle.haskell.org/) para la documentación, explicación y consulta de toda la biblioteca.
 
 ## 📜 Licencia
 Este proyecto está bajo la licencia [MIT](https://mit-license.org/). Puede ser usada libremente, modificada y distribuible libremente siempre y cuando se mantenga la atribución correspondiente a la biblioteca.

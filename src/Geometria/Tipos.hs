@@ -24,6 +24,7 @@ data Segmento a = Segmento {
 -- Punto2D
 -- Show
 instance Show a => Show (Punto2D a) where
+    show :: Punto2D a -> String
     show (Punto2D x y) = "(" ++ show x ++ "," ++ show y ++ ")"
 
 -- Eq
@@ -31,7 +32,7 @@ instance Eq a => Eq (Punto2D a) where
     (==) :: Punto2D a -> Punto2D a -> Bool
     (Punto2D x1 y1) == (Punto2D x2 y2) =
         x1 == x2 && y1 == y2
-    (/=) :: Eq a => Punto2D a -> Punto2D a -> Bool
+    (/=) :: Punto2D a -> Punto2D a -> Bool
     (Punto2D x1 y1) /= (Punto2D x2 y2) =
         x1 /= x2 || y1 /= y2
 
@@ -45,6 +46,7 @@ instance Show Cuadrante where
 -- Segmento
 -- Show
 instance Show a => Show (Segmento a) where
+    show :: Segmento a -> String
     show (Segmento a b) = "Segmento " ++ show a ++ "--" ++ show b
 
 -- Eq

@@ -13,6 +13,7 @@ data Poligono a =
 
 -- Show
 instance (Show a) => Show (Poligono a) where
+    show :: Poligono a -> String
     show (Triangulo a b c) =
         "Triangulo [" ++ show a ++ ", " ++ show b ++ ", " ++ show c ++ "]"
     show (Cuadrilatero a b c d) =
