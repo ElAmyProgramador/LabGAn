@@ -1,19 +1,18 @@
 -- en este módulo se encuentran las funciones para trabajar con los vectores
 module EspVect.VectorF where
 
-import EspVect.Vector
+import EspVect.Vector -- nuestro dato
+import EspVect.Errores -- el tipo de dato con los errores que se vayan haciendo
 
-sumaVectores :: Floating a => Vector a -> Vector a -> Vector a
+sumaVectores :: Floating a => Vector a -> Vector a -> Either ErrorVector (Vector a)
+sumaVectores (Vector2D _ _) (Vector3D _ _ _)            =
+    Left $ DistintaDimension
+sumaVectores (Vector3D _ _ _) (Vector2D _ _)            =
+    Left $ DistintaDimension
 sumaVectores (Vector2D x1 y1) (Vector2D x2 y2)          = 
-    Vector2D (x1 + x2) (y1 + y2)
+    Right $ Vector2D (x1 + x2) (y1 + y2)
 sumaVectores (Vector3D x1 y1 z1) (Vector3D x2 y2 z2)    =
-    Vector3D (x1 + x2) (y1 + y2) (z1 + z2)
-
-diferenciaVectores :: Floating a => Vector a -> Vector a -> Vector a
-diferenciaVectores (Vector2D x1 y1) (Vector2D x2 y2)        =
-    Vector2D (x1 + x2) (y1 + y2)
-diferenciaVectores (Vector3D x1 y1 z1) (Vector3D x2 y2 z2)  =
-    Vector3D (x1 + x2) (y1 + y2) (z1 + z2)
+    Right $ Vector3D (x1 + x2) (y1 + y2) (z1 + z2)
 
 -- Definición del producto por escalar por definición común del álgebra lineal ·: F × V → V
 productoEscalar :: Floating a => a -> Vector a -> Vector a
@@ -26,8 +25,12 @@ norma (Vector2D x y)    = sqrt $ x^2 + y^2
 norma (Vector3D x y z)  = sqrt $ x^2 + y^2 + z^2
 
 -- el producto punto calculado por las componentes de cada vector ·: V × V → V
-productoPunto :: Floating a => Vector a -> Vector a -> a
+productoPunto :: Floating a => Vector a -> Vector a -> Either ErrorVector a
+productoPunto (Vector2D _ _) (Vector3D _ _ _)           =
+    Left $ DistintaDimension
+productoPunto (Vector3D _ _ _) (Vector2D _ _)           =
+    Left $ DistintaDimension
 productoPunto (Vector2D x1 y1) (Vector2D x2 y2)         =
-    Vector2D (x1 * x2) (y1 * y2)
+    Right $ (x1 * x2) + (y1 * y2)
 productoPunto (Vector3D x1 y1 z1) (Vector3D x2 y2 z2)   =
-    Vector3D (x1 * x2) (y1 * y2) (z1 * z2)
+    Right $ (x1 * x2) + (y1 * y2) + (z1 * z2)
