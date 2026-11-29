@@ -5,7 +5,7 @@ El objetivo principal de esta actualización es construir las bases del espacio 
 - [x] Añadir el tipo de dato Vector en 2  y 3 dimensiones.
 - [x] Añadir las instancias de clase (Show y Eq) para el tipo de dato Vector.
 - [x] Añadir funciones para el tipo de dato Vector2D como suma, diferencia, norma, producto escalar y producto punto.
-- [ ] Manejo de errores con Either para evitar oprera con vectores de distintas dimensiones.
+- [x] Manejo de errores con Either para evitar operar con vectores de distintas dimensiones.
 - [ ] Crear módulo para pasar de Vector2D a Punto2D usando a $\mathbb{R}^2$ como espacios duales (se propone un módulo como isomorfismos y uso de functores).
 
 ## Versión 0.4.0.0 (Trigonometria)

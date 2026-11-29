@@ -19,6 +19,14 @@ productoEscalar :: Floating a => a -> Vector a -> Vector a
 productoEscalar escalar (Vector2D x y)      = Vector2D (escalar * x) (escalar * y)
 productoEscalar escalar (Vector3D x y z)    = Vector3D (escalar * x) (escalar * y) (escalar * z)
 
+-- función para obtener el inverso aditivo de un vector
+inversoVector :: Floating a => Vector a -> Vector a
+inversoVector u = productoEscalar (-1) u
+
+-- sustracción de vectores como u + (-v) usando el inverso de v en la suma
+restaVectores :: Floating a => Vector a -> Vector a -> Either ErrorVector (Vector a)
+restaVectores u v   = sumaVectores u (inversoVector v)
+
 -- para distinguir de la función magnitud del módulo Geometria, norma se usará para la magnitud del vector
 norma :: Floating a => Vector a -> a
 norma (Vector2D x y)    = sqrt $ x^2 + y^2
