@@ -42,3 +42,8 @@ productoPunto (Vector2D x1 y1) (Vector2D x2 y2)         =
     Right $ (x1 * x2) + (y1 * y2)
 productoPunto (Vector3D x1 y1 z1) (Vector3D x2 y2 z2)   =
     Right $ (x1 * x2) + (y1 * y2) + (z1 * z2)
+
+-- función que solo toma los componentes de los vectores y los pasa a lista, para aplicar funciones génericas o inspeccionar cada componente
+vectorALista :: Floating a => Vector a -> [a]
+vectorALista (Vector2D x y)     = [x, y]
+vectorALista (Vector3D x y z)   = [x, y, z]

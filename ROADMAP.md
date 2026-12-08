@@ -6,7 +6,6 @@ El objetivo principal de esta actualización es construir las bases del espacio 
 - [x] Añadir las instancias de clase (Show y Eq) para el tipo de dato Vector.
 - [x] Añadir funciones para el tipo de dato Vector2D como suma, diferencia, norma, producto escalar y producto punto.
 - [x] Manejo de errores con Either para evitar operar con vectores de distintas dimensiones.
-- [ ] Crear módulo para pasar de Vector2D a Punto2D usando a $\mathbb{R}^2$ como espacios duales (se propone un módulo como isomorfismos y uso de functores).
 
 ## Versión 0.4.0.0 (Trigonometria)
 - [ ] Usar el tipo de dato Segmento para generar las funciones trigonométricas con ayuda del círculo unitario (o solamente usar las funciones preestablecidas de sin, cos, etcétera).
@@ -25,4 +24,7 @@ El objetivo principal de esta actualización es construir las bases del espacio 
 - [ ] Añadir la suma de Segmento, donde A + B = (x_1, y_1) -- (x_2, y_2) + (x_3, y_3) -- (x_4, y_4), sea un segmento (x_1, y_1) -- (x_4, y_4) o algo así.
 - [ ] Redefinir el tipo de dato Poligono para que sea una lista de lados conectados (continuos) para que en un futuro se puedan pasar transformaciones, rotaciones, reflexiones, traslaciones, escalar, etcétera. Y aprovechar las funciones de orden superior como fmap (para mantener la estructura de Poligono).
 - [ ] Usando las listas de lados, poder crear n-agonos de forma recursiva, y permitir la extensión por medio de Poligonos base.
-- *Motivo*: Pospuesto temporlmente para aprender mejor el manejo de errores y excepciones de Haskell ('Maybe'/'Either') y la validación estricta de tipos de datos mediante condiciones (constructores inteligentes).
+*Motivo*: Pospuesto temporlmente para aprender mejor el manejo de errores y excepciones de Haskell ('Maybe'/'Either') y la validación estricta de tipos de datos mediante condiciones (constructores inteligentes).
+
+- [ ] Crear módulo para pasar de Vector2D a Punto2D usando a $\mathbb{R}^2$ como espacios duales (se propone un módulo como isomorfismos y uso de functores).
+*Motivo*: solo existe un tipo de dato para Punto2D y no uno general para 3D o 2D
