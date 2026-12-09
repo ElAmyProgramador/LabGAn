@@ -1,18 +1,26 @@
 # 📦 LabGAn
-LabGAn es una biblioteca experimental creada con fines educativos para poder trabajar con objetos de la geometría analítica ($\mathbb{R}^2, \mathbb{R}^3$) vistos como un plano (en particular el plano cartesiano) o como un espacio vectorial.
+LabGAn es una biblioteca experimental creada con fines educativos para poder trabajar con objetos de la geometría analítica ($\mathbb{R}^2, \mathbb{R}^3$) vistos como un plano (en particular el plano cartesiano) o como un espacio vectorial y para que aprenda a desarrollar una biblioteca funcional escrita con Haskell.
 Esta biblioteca se irá desarrollando conforme avanze mi curso de geometría analítica de la universidad, ya que es solo para retomar el conocimiento y generar una biblioteca que ya tenía ganas de hacer desde hace unos años.
 
 ## ✨ Características
-En la versión 0.2.0.0 de esta biblioteca solo se añaden los tipos de Punto2D, así como las siguientes funciones
-- Operaciones de suma y resta de puntos
-- Distancias entre puntos y distancias desde el origen
-- Tipo de dato Cuadrante que permite localizar puntos en los cuadrantes del plano $\mathbb{R}^2$
-- Tipo de dato poligono para crear objetos asociados a puntos, mostrarlos y compararlos
+En la versión 0.3.0.0 de esta biblioteca se añade el tipo de dato Vector en el nuevo módulo EspVect (Espacio Vectorial, así es, soy mucho más listo y creativo que tu 🤓) junto a funciones para poder trabajar con ellos y por primera vez un manejo propio de errores con [Either](https://hackage-content.haskell.org/package/base-4.22.1.0/docs/Data-Either.html) en lugar de [Maybe](https://wiki.haskell.org/Maybe) para poder explicar al detalle que error ocurre. Con el tiempo espero hacer ese manejo de errores mucho mejor, antes solo podía usar Maybe, ahora intentaré a aprender el diseño y manejo de errores:) .
+- Operaciones binarias entre vectores como suma, sustracción y producto punto.
+- Operación de múltiplicación por escalar.
+- Operación unaria de magnitud del vector.
+- Tipos de dato de errores.
 
 ## 🧩 Módulos actuales
-- [Geometria.Tipos](src/Geometria/Tipos.hs) contiene la definición de Punto2D, Cuadrante y sus estancias de Show, Eq.
-- [Geometria.Punto](src/Geometria/Punto.hs) contiene funciones de comparación, suma, resta, etcétera entre los puntos de $\mathbb{R}^2$
-- [Geometria.Poligono](src/Geometria/Poligono.hs) contiene la creación de objetos como triangulos, cuadrilatero y sus instancias de Show y Eq, y una función para calcular perimetros.
+- Geometría 📐
+    En este módulo se definen los objetos matemáticos con los que trabajaremos, tales como Punto2D, Segmento, entre otros.
+    - [Geometria.Tipos](src/Geometria/Tipos.hs) contiene la definición de Punto2D, Cuadrante y sus estancias de Show y Eq hechas a mano.
+    - [Geometria.Punto](src/Geometria/Punto.hs) contiene funciones de comparación, suma, resta, etcétera entre los puntos de $\mathbb{R}^2$
+    - [Geometria.Poligono](src/Geometria/Poligono.hs) contiene la creación de objetos como triangulos, cuadrilatero y sus instancias de Show y Eq, y una función para calcular perimetros. Este módulo tendrá cambios a lo largo del tiempo.
+    - [Geometria.Segmento](src/Geometria/Segmento.hs) contiene las funciones básicas para trabajar con segmentos de rectas.
+- EspVect ↗️
+    En este módulo se definen los vectores tanto de $\mathbb{R}^2$ y $\mathbb{R}^3$ y algunas funciones simples para trabajar con ellos.
+    - [EspVect.Vector](src/EspVect/Vector.hs) contiene las definiciones de los tipos de Vector (Vector2D y Vector3D), y sus instancias de Show y Eq hechas a mano.
+    -[EspVect.errores](src/EspVect/Errores.hs) contiene los tipos de errores que se pueden producir a la hora de operar vectores, esto buscando aprender sobre el uso del tipo [Either](https://hackage-content.haskell.org/package/base-4.22.1.0/docs/Data-Either.html), con ello dar errores que se expliquen para depurar, evitar problemas al uso de la biblioteca y quizás poder asumir cuando se use alguna monada o función do.
+    - [EspVect.VectorF](src/EspVect/VectorF.hs) contiene las funciones para poder trabajar con vectores como sumas, producto por escalar, entre otras.
 
 ## 🖇️ Dependencias
 Esta biblioteca esta hecha unicamente con el núcleo de Haskell, por lo que no necesita de bibliotecas externas. Solo será necesario usar el *Prelude* de Haskell.
@@ -54,12 +62,16 @@ cuadrilateroPerimetro = perimetros cuadrilatero
 
 ## ⏳ Roadmap
 Se puede ver los siguientes objetivos de una manera más detallada en [aquí](ROADMAP.md).
-- Los siguientes pasos para la versión 0.3.0.0 es manejar el tipo de dato Poligono como una lista de lados continuos.
-- Modulo dedicado a el tipo de dato Vector2D y Vector3D.
+- Los siguientes pasos para la versión 0.4.0.0 es manejar el tipo de dato Poligono como una lista de lados continuos.
+- Evaluar la posibilidad de poder tener un módulo de trigonometría propio.
+- Pasar el tipo de dato Punto2D a un tipo de dato general que tenga a Punto2D y a Punto3D como en el caso de Vector.
+- Crear los errores posibles para las operaciones de Punto que puedan dar error.
+- Crear un módulo para poder hacer conversiones que en teoría no tienen sentido como sumar un vector bidimensional y uno tridimensional, tomando a todo vector bidimensional como un vector dentro del subespacio vectorial tridimensional pero en el plano cuando $z = 0$.
+- Hacer un módulo para pasar los Vectores a Puntos y viceversa.
 
 ## 🤖 Sobre el uso de la IA
-Esta biblioteca está constuido $100%$ por humanos. Solo se han hecho preguntas a la IA Gemini en modo Auto, sobre como estructurar el proyecto, ayuda para la generación del archivo [.cabal](LabGAn.cabal) (en configuraciones puntuales) y para pedir recomendaciones sobre como debería de avanzar el proyecto.
-Para limpiar los errores y pedir ayuda se utiliza el sitio de [haskell.org](https://www.haskell.org/), [hackage](https://hackage.haskell.org/) y [hoogle](https://hoogle.haskell.org/) para la documentación, explicación y consulta de toda la biblioteca.
+Esta biblioteca está construida $100\%$ por humanos. Solo se han hecho preguntas a la IA Gemini en modo Auto, sobre como estructurar el proyecto, ayuda para la generación del archivo [.cabal](LabGAn.cabal) (en configuraciones puntuales) y para pedir recomendaciones sobre como debería de avanzar el proyecto.
+Para limpiar los errores y pedir ayuda se utiliza el sitio de [haskell.org](https://www.haskell.org/), [hackage](https://hackage.haskell.org/), [hoogle](https://hoogle.haskell.org/) y de la [HaskellWiki](https://wiki.haskell.org/index.php?title=Haskell) para la documentación, explicación y consulta para desarrollar toda la biblioteca.
 
 ## 📜 Licencia
 Este proyecto está bajo la licencia [MIT](https://mit-license.org/). Puede ser usada libremente, modificada y distribuible libremente siempre y cuando se mantenga la atribución correspondiente a la biblioteca.
